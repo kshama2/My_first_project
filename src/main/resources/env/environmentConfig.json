@@ -1,0 +1,24 @@
+{
+  "defaultEnv": "QA",
+
+  "environments": {
+    "QA": {
+      "browserName": "chrome",
+      "baseUrl": "https://www.automationexercise.com/login",
+      "username": "amit@email.com",
+      "password": "Test@123"
+    },
+    "STAGE": {
+      "browserName": "chrome",
+      "baseUrl": "https://www.automationexercise.com/login",
+      "username": "amit@email.com",
+      "password": "Test@123"
+    },
+    "prod": {
+      "browserName": "chrome",
+      "baseUrl": "https://www.automationexercise.com/login",
+      "username": "amit@email.com",
+      "password": "Test@123"
+    }
+  }
+}

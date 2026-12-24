@@ -1,0 +1,91 @@
+package config;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import tools.jackson.databind.ObjectMapper;
+
+import java.io.InputStream;
+import java.util.Map;
+
+public class ConfigReader {
+
+    private static final Logger logger = LoggerFactory.getLogger(ConfigReader.class);
+    private static final String CONFIG_FILE = "env/environmentConfig.json";
+
+    private static RootConfig rootConfig;
+
+    static {
+        loadConfiguration();
+    }
+
+    private static void loadConfiguration() {
+        try (InputStream stream = ConfigReader.class.getClassLoader().getResourceAsStream(CONFIG_FILE)) {
+            if (stream == null) {
+                System.err.println("config file is not found");
+                logger.info("config file is not found");
+                throw new RuntimeException("Configuration file - " + CONFIG_FILE + " is not found");
+            }
+            ObjectMapper mapper = new ObjectMapper();
+            rootConfig = mapper.readValue(stream, RootConfig.class);
+            System.out.println("Configuration is loaded successfully");
+            logger.info("Configuration is loaded successfully");
+
+        } catch (Exception e) {
+            System.err.println("Failed to load the configuration from environmentConfig file");
+            throw new RuntimeException("Configuration loading failed", e);
+        }
+    }
+
+    public static RootConfig getConfig() {
+        return rootConfig;
+    }
+
+    public static EnvironmentConfig getActiveEnvironment() {
+
+        String runtime = System.getProperty("env"); // env is the parameter in run configuration | env = Stage
+
+        // String selectedEnv;
+        // if (runtime != null)
+        // {
+        //     selectedEnv = runtime;
+        // }
+        // else {
+        //     selectedEnv = config.getDefaultEnv();
+        // }
+        // OR
+        // ? -> ternary operator => variable = (condition) ? value_if_condition_true : value_if_condition_false
+        String selectedEnv = (runtime != null) ? runtime : rootConfig.getDefaultEnv();
+        System.out.println("Selected environment is " + selectedEnv); // logger
+
+
+        Map<String, EnvironmentConfig> environments = rootConfig.getEnvironments();
+        // environments.get("QA");
+        EnvironmentConfig environmentConfig = getActiveEnvironmentOrNull(environments, selectedEnv);
+
+        if (environmentConfig == null) {
+            System.err.println("Environment is not found in configuration, for " + selectedEnv
+                    + " and the available environments are " + environments.keySet()); // logger
+        } else {
+            System.out.println("Environment is successfully loaded for selected environment " + selectedEnv); // logger
+        }
+
+        return environmentConfig;
+    }
+
+    public static EnvironmentConfig getActiveEnvironmentOrNull(Map<String, EnvironmentConfig> environments, String envName) {
+
+        // check if the collection object null or not
+        if (environments == null || environments.isEmpty()) {
+            System.err.println("Environments map is null or empty"); // logger
+            return null;
+        }
+
+        EnvironmentConfig env = environments.get(envName);
+
+        if (env == null) {
+            System.err.println("Environment is not found for " + envName); // logger
+        }
+
+        return env;
+    }
+}

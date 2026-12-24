@@ -1,0 +1,1 @@
+{"uuid":"7f30a67b-3e93-4ee1-aafd-09bd14115b3e","children":["246021af-995e-4642-97fa-ff644a08b896"],"befores":[{"name":"hooks.CoreHooks.beforeScenario(io.cucumber.java.Scenario)","status":"passed","statusDetails":{"known":false,"muted":false,"flaky":false},"stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1796895183102,"stop":1796895192559}],"afters":[]}
