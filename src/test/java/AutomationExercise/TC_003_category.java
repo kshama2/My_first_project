@@ -11,7 +11,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-public class TC_003_category {
+public class    TC_003_category {
 
     public static void main(String[] args){
 
