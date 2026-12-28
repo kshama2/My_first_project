@@ -21,3 +21,4 @@
     And I enter valid email "amit@email.com" and password "Test@123"
     And I click the Login button
     Then the user dashboard should open showing Logged in user
+    //added
