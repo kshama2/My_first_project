@@ -12,6 +12,8 @@
     Then the account created page should be displayed with URL containing "/account_created"
 
 
+
+
   @TC_Login_02 @Smoke
   Scenario: Existing user with valid details should be able to login
     When I click on the Signup / Login link
