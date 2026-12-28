@@ -5,6 +5,7 @@
 
   @TC_AUTH_01 @Smoke
   Scenario: Create a successful new user in the system
+
     Given I launch the browser and navigate to "https://www.automationexercise.com/"
     When I click on the Signup / Login link
     And I sign up with name "Amit Kumar" and unique email
